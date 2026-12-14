@@ -1,14 +1,18 @@
-# EBAC - Modulo 11: Django assincrono
+# EBAC | Módulo 11: Django assíncrono
 
-A rota GET /calcular/ usa async def e await asyncio.sleep(0.2)
-para simular uma espera. O calculo 6 * 7 aparece no terminal e
-a rota retorna {"resultado": 42} em JSON.
+Ao acessar `GET /calcular/`, a view imprime os números de 1 a 10, em ordem,
+no **terminal em que o servidor está rodando**. Entre os números ela usa
+`await sleep(1)`, que permite ao servidor atender outras operações enquanto
+espera. A resposta JSON traz a contagem ao final.
 
-Para testar localmente, execute:
+## Como testar
 
-    python -m pip install -r requirements.txt
-    python manage.py test
-    python manage.py migrate
-    python manage.py runserver 127.0.0.1:8001
+```bash
+python -m pip install -r requirements.txt
+python manage.py test
+python manage.py runserver 127.0.0.1:8001
+```
 
-Abra http://127.0.0.1:8001/calcular/. Projeto para desenvolvimento local.
+Abra <http://127.0.0.1:8001/calcular/> e observe o terminal. O primeiro número
+aparece assim que a view é acessada. Após o número 10, o navegador recebe
+`{"contagem": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}`.
